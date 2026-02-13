@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครเข้าเรียน</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #f6c23e, #e74a3b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #e74a3b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>ระบบสมัครเข้าเรียนออนไลน์</h2>
+        <form onsubmit="submitForm(event)">
+            <input type="text" placeholder="ชื่อผู้สมัคร" required>
+            <select required>
+                <option value="">เลือกระดับชั้น</option>
+                <option>ประถมศึกษา</option>
+                <option>มัธยมต้น</option>
+                <option>มัธยมปลาย</option>
+            </select>
+            <select required>
+                <option value="">เลือกแผนการเรียน</option>
+                <option>วิทย์-คณิต</option>
+                <option>ศิลป์-ภาษา</option>
+                <option>คอมพิวเตอร์</option>
+            </select>
+            <input type="file">
+            <button type="submit">ยืนยันการสมัคร</button>
+        </form>
+    </div>
+
+    <script>
+        function submitForm(e) {
+            e.preventDefault();
+            alert("ส่งใบสมัครเรียบร้อย 🎓");
+        }
+    </script>
+</body>
+
+</html>

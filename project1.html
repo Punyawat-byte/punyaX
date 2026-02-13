@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เว็บไซต์สมัครงานออนไลน์</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .success-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: none;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>สมัครงานออนไลน์</h1>
+        <form id="jobForm">
+            <div class="input-group">
+                <label>ชื่อ-นามสกุล</label>
+                <input type="text" id="fullname">
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>อีเมล</label>
+                <input type="email" id="email">
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>เบอร์โทรศัพท์</label>
+                <input type="tel" id="phone">
+                <div class="error" id="phoneError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>ตำแหน่งที่สมัคร</label>
+                <select id="position">
+                    <option value="">-- เลือกตำแหน่ง --</option>
+                    <option>Front-End Developer</option>
+                    <option>Back-End Developer</option>
+                    <option>UI/UX Designer</option>
+                </select>
+                <div class="error" id="positionError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>แนบไฟล์เรซูเม่</label>
+                <input type="file" id="resume">
+            </div>
+
+            <button type="submit">ส่งใบสมัคร</button>
+        </form>
+    </div>
+
+    <div class="success-popup" id="successPopup">
+        สมัครงานสำเร็จ 🎉
+    </div>
+
+    <script>
+        document.getElementById("jobForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let valid = true;
+
+            let fullname = document.getElementById("fullname").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let position = document.getElementById("position").value;
+
+            document.getElementById("nameError").innerText = "";
+            document.getElementById("emailError").innerText = "";
+            document.getElementById("phoneError").innerText = "";
+            document.getElementById("positionError").innerText = "";
+
+            if (fullname === "") {
+                document.getElementById("nameError").innerText = "กรุณากรอกชื่อ";
+                valid = false;
+            }
+
+            if (email === "") {
+                document.getElementById("emailError").innerText = "กรุณากรอกอีเมล";
+                valid = false;
+            }
+
+            if (phone === "") {
+                document.getElementById("phoneError").innerText = "กรุณากรอกเบอร์โทร";
+                valid = false;
+            }
+
+            if (position === "") {
+                document.getElementById("positionError").innerText = "กรุณาเลือกตำแหน่ง";
+                valid = false;
+            }
+
+            if (valid) {
+                let popup = document.getElementById("successPopup");
+                popup.style.display = "block";
+
+                setTimeout(() => {
+                    popup.style.display = "none";
+                    document.getElementById("jobForm").reset();
+                }, 3000);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
